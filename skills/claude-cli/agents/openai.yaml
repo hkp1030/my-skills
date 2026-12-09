@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude CLI"
+  short_description: "오케스트레이션용 Claude Code CLI(claude) 비대화형 실행 가이드"
+  default_prompt: "Use $claude-cli to delegate analysis, editing, or review tasks non-interactively with the claude CLI."

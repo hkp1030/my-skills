@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agy CLI"
+  short_description: "오케스트레이션용 Antigravity CLI(agy) 비대화형 실행 가이드"
+  default_prompt: "Use $agy-cli to delegate analysis, editing, or review tasks non-interactively with the agy CLI."

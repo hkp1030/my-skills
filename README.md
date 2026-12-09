@@ -4,6 +4,33 @@ Codex, Claude Code, Antigravity에서 사용하는 개인 스킬을 관리하는
 
 ## 포함된 스킬
 
+### `agy-cli`
+
+오케스트레이션 중 Antigravity CLI(`agy`)를 비대화형으로 호출해 분석, 구현, 리뷰를 위임할 때 사용하는 스킬입니다.
+
+- `agy -p` 비대화형 실행과 최소 `--mode auto` 이상 실행 기준
+- `--output-format`, `--add-dir`, `-c`/`-r` 대화 재개 등 핵심 옵션 정리
+- 세부 플래그와 서브커맨드는 `agy --help`로 확인
+- 병렬 위임 시 작업 범위 분리와 결과 검증 원칙
+
+### `claude-cli`
+
+오케스트레이션 중 Claude Code CLI(`claude`)를 비대화형으로 호출해 분석, 구현, 리뷰를 위임할 때 사용하는 스킬입니다.
+
+- `claude -p` 비대화형 실행과 최소 `--permission-mode auto` 이상 실행 기준
+- `stdin` 파이프, `--output-format json`, `--no-session-persistence`, `-r` 세션 제어
+- 세부 플래그는 `claude --help`로 확인
+- 병렬 위임 시 작업 범위 분리와 결과 선별 반영 원칙
+
+### `codex-cli`
+
+오케스트레이션 중 Codex CLI(`codex`)를 비대화형으로 호출해 분석, 구현, 코드 리뷰를 위임할 때 사용하는 스킬입니다.
+
+- `codex exec`, `codex exec review` 비대화형 실행과 최소 `-s workspace-write` 이상 실행 기준
+- `stdin` 전달, `-o`, `--json`, `codex exec resume` 등 핵심 옵션 정리
+- 세부 플래그와 서브커맨드는 `codex --help` / `codex exec --help`로 확인
+- 병렬 위임 시 작업 범위 분리와 리뷰 항목 선별 반영 원칙
+
 ### `django-orm-query-tuning`
 
 Django ORM `QuerySet`의 성능을 개선하되 결과 동일성을 유지해야 하는 작업에 사용하는 스킬입니다.
@@ -46,6 +73,18 @@ Django ORM `QuerySet`의 성능을 개선하되 결과 동일성을 유지해야
 .
 ├── README.md
 └── skills
+    ├── agy-cli
+    │   ├── SKILL.md
+    │   └── agents
+    │       └── openai.yaml
+    ├── claude-cli
+    │   ├── SKILL.md
+    │   └── agents
+    │       └── openai.yaml
+    ├── codex-cli
+    │   ├── SKILL.md
+    │   └── agents
+    │       └── openai.yaml
     ├── django-orm-query-tuning
     │   ├── SKILL.md
     │   └── agents
@@ -72,6 +111,9 @@ Django ORM `QuerySet`의 성능을 개선하되 결과 동일성을 유지해야
 
 ```bash
 mkdir -p ~/.codex/skills
+cp -R skills/agy-cli ~/.codex/skills/
+cp -R skills/claude-cli ~/.codex/skills/
+cp -R skills/codex-cli ~/.codex/skills/
 cp -R skills/django-orm-query-tuning ~/.codex/skills/
 cp -R skills/readable-code-style ~/.codex/skills/
 cp -R skills/write-focused-tests ~/.codex/skills/
@@ -82,6 +124,9 @@ cp -R skills/write-polished-docs ~/.codex/skills/
 
 ```bash
 mkdir -p ~/.claude/skills
+cp -R skills/agy-cli ~/.claude/skills/
+cp -R skills/claude-cli ~/.claude/skills/
+cp -R skills/codex-cli ~/.claude/skills/
 cp -R skills/django-orm-query-tuning ~/.claude/skills/
 cp -R skills/readable-code-style ~/.claude/skills/
 cp -R skills/write-focused-tests ~/.claude/skills/
@@ -94,6 +139,9 @@ Claude Code는 `SKILL.md`의 frontmatter(`name`, `description`)만으로 스킬�
 
 ```bash
 mkdir -p ~/.gemini/config/skills
+cp -R skills/agy-cli ~/.gemini/config/skills/
+cp -R skills/claude-cli ~/.gemini/config/skills/
+cp -R skills/codex-cli ~/.gemini/config/skills/
 cp -R skills/django-orm-query-tuning ~/.gemini/config/skills/
 cp -R skills/readable-code-style ~/.gemini/config/skills/
 cp -R skills/write-focused-tests ~/.gemini/config/skills/
